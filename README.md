@@ -13,7 +13,6 @@ Vai su [Releases](../../releases/latest) per l'ultima versione:
 | `iptvmax.apk` | Fire TV / Android TV |
 | `IPTVMax.msi` | Windows (richiede [VLC 64-bit](https://www.videolan.org)) |
 | `iptvmax-vega-aarch64.vpkg` | Vega OS (Fire TV Stick 4K Select) |
-| `iptvmax-vega-armv7.vpkg`, `iptvmax-vega-x86_64.vpkg` | altri modelli Vega OS |
 
 ## Installazione su Fire TV / Android TV con Downloader
 
@@ -42,10 +41,9 @@ Le Fire TV con Vega OS non installano APK né usano Downloader: serve un pacchet
 L'app è la stessa (grafica, film, serie, dirette, multiscreen, QR per aggiungere la lista dal telefono);
 avvisa quando esce una versione nuova ma non si aggiorna da sola.
 
-Pacchetti (ultima release):
+Pacchetto (ultima versione, il link punta sempre all'ultimo `.vpkg` pubblicato):
 
 - Fire TV Stick 4K Select: https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax-vega-aarch64.vpkg
-- `iptvmax-vega-armv7.vpkg` e `iptvmax-vega-x86_64.vpkg` per gli altri modelli Vega
 
 ### Installazione e aggiornamento da Windows
 
@@ -53,21 +51,14 @@ Pacchetti (ultima release):
    **Connection Mode = TCP/IP**.
 2. Sul PC servono WSL (Ubuntu) con il **Vega SDK** installato (`~/vega`).
    La prima volta: `vega devmode login` e `vega devmode enable-device <codice mostrato dalla TV>`.
-3. Scarica [`install-vega.ps1`](install-vega.ps1) ed esegui in PowerShell:
+3. Scarica il `.vpkg` dal link qui sopra e installalo dal PC (WSL):
 
-   ```powershell
-   .\install-vega.ps1 -TvIp 192.168.1.37
+   ```sh
+   vega device install-app --packagePath iptvmax-vega-aarch64.vpkg --device <ip-tv>:5555
    ```
 
-   Lo script scarica l'ultima versione e la installa. Per **aggiornare** si riesegue lo stesso comando:
-   account, lista, preferiti e cronologia restano (non disinstallare l'app prima, cancellerebbe i dati).
-   Opzioni: `-Launch` avvia l'app a fine installazione, `-Path file.vpkg` usa un pacchetto già scaricato,
-   `-Arch armv7|x86_64` per altri modelli.
-
-Su Mac/Linux: `vega device install-app --packagePath iptvmax-vega-aarch64.vpkg --device <ip-tv>:5555`.
-
-> Se il link dei `.vpkg` risponde 404, l'ultima release è stata pubblicata prima del supporto Vega: attendi la
-> prossima build.
+   Per **aggiornare** si riesegue lo stesso comando con il pacchetto nuovo: account, lista, preferiti e cronologia
+   restano (non disinstallare l'app prima, cancellerebbe i dati).
 
 ## Funzioni
 
