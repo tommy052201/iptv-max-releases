@@ -1,69 +1,43 @@
-# IPTV Max - Download
+# IPTV Max — Download
 
-Installer pubblici di IPTV Max, player IPTV in stile Netflix per TV e PC (il codice è privato).
+Player IPTV in stile Netflix per Fire TV, Android TV e Windows. Questo repo contiene solo i file da scaricare: il codice è privato.
 
 > L'app non include contenuti: serve un abbonamento a un provider IPTV compatibile Xtream Codes (o una lista M3U).
 
-## Scarica
+## Quale file scaricare
 
-Vai su [Releases](../../releases/latest) per l'ultima versione:
+Ogni [release](../../releases/latest) contiene i file aggiornati; i link diretti puntano sempre all'ultima versione.
 
-| File | Dispositivo |
+| Dispositivo | File |
 |---|---|
-| `iptvmax.apk` | Fire TV / Android TV |
-| `IPTVMax.msi` | Windows (richiede [VLC 64-bit](https://www.videolan.org)) |
-| `iptvmax-vega-aarch64.vpkg` | Vega OS (Fire TV Stick 4K Select) |
+| Fire TV / Android TV | [`iptvmax.apk`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax.apk) |
+| Fire TV con **Vega OS** (es. Fire TV Stick 4K Select) | [`iptvmax-vega-aarch64.vpkg`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax-vega-aarch64.vpkg) |
+| Windows (serve [VLC 64-bit](https://www.videolan.org)) | `IPTVMax.msi` |
 
-## Installazione su Fire TV / Android TV con Downloader
+Non sai quale hai? Se la Fire TV ti fa installare app da Downloader usa l'APK; se non permette APK (Fire TV Stick 4K Select e simili) usa il `.vpkg`.
 
-1. Installa l'app **Downloader** (AFTVnews) dall'Amazon Appstore (o dal Play Store su Android TV).
-2. Aprila e inserisci il codice:
+## Installare su Fire TV / Android TV (APK)
 
-   ## `7180422`
+1. Installa **Downloader** dall'Amazon Appstore.
+2. Aprilo e inserisci il codice **`7180422`** (scarica sempre l'ultima versione).
+3. Conferma. La prima volta Fire OS chiede di consentire *Installa app sconosciute* a Downloader.
 
-3. Conferma l'installazione. La prima volta Fire OS chiede di consentire
-   *Installa app sconosciute* per Downloader.
+Gli aggiornamenti successivi arrivano dall'app con un avviso.
 
-Il codice scarica sempre l'ultima versione.
+## Installare su Fire TV con Vega OS (.vpkg)
 
-## Link diretto
+Vega non usa APK né Downloader: il `.vpkg` si installa dal PC con **[Vega Sideloader](https://github.com/tommy052201/vega-sideloader-releases)** (app Windows, prepara da sola tutto il necessario).
 
-https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax.apk
+1. Sulla TV: *Impostazioni → La mia Fire TV → Opzioni sviluppatore* → **Developer Mode** acceso e **Connection Mode = TCP/IP**.
+2. Sul PC installa Vega Sideloader dalla sua pagina e aprilo.
+3. Scegli la tua Fire TV, incolla il link del `.vpkg` qui sopra (oppure scegli il file scaricato) e premi **Installa**.
 
-## Aggiornamenti
+Per aggiornare ripeti il passo 3 con il `.vpkg` nuovo: account, lista e preferiti restano. L'app avvisa quando esce una versione nuova ma non si aggiorna da sola.
 
-- **Fire TV / Android TV**: l'app controlla da sola le nuove release e mostra un avviso per aggiornare.
-- **Windows**: esegui `IPTVMax.msi` (serve VLC 64-bit). L'app si aggiorna da sola quando la chiudi.
+## Windows
 
-## Fire TV con Vega OS (es. Fire TV Stick 4K Select)
+Esegui `IPTVMax.msi` (serve VLC 64-bit). L'app si aggiorna da sola quando la chiudi.
 
-Le Fire TV con Vega OS non installano APK né usano Downloader: serve un pacchetto `.vpkg`, installato dal PC.
-L'app è la stessa (grafica, film, serie, dirette, multiscreen, QR per aggiungere la lista dal telefono);
-avvisa quando esce una versione nuova ma non si aggiorna da sola.
+## Cosa fa
 
-Pacchetto (ultima versione, il link punta sempre all'ultimo `.vpkg` pubblicato):
-
-- Fire TV Stick 4K Select: https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax-vega-aarch64.vpkg
-
-### Installazione e aggiornamento da Windows
-
-1. Sulla TV: *Impostazioni → La mia Fire TV → Opzioni sviluppatore*: attiva **Developer Mode** e imposta
-   **Connection Mode = TCP/IP**.
-2. Sul PC servono WSL (Ubuntu) con il **Vega SDK** installato (`~/vega`).
-   La prima volta: `vega devmode login` e `vega devmode enable-device <codice mostrato dalla TV>`.
-3. Scarica il `.vpkg` dal link qui sopra e installalo dal PC (WSL):
-
-   ```sh
-   vega device install-app --packagePath iptvmax-vega-aarch64.vpkg --device <ip-tv>:5555
-   ```
-
-   Per **aggiornare** si riesegue lo stesso comando con il pacchetto nuovo: account, lista, preferiti e cronologia
-   restano (non disinstallare l'app prima, cancellerebbe i dati).
-
-## Funzioni
-
-- Grafica in stile Netflix, uguale su tutti i dispositivi: file di titoli, card che si allarga, sfondo del titolo selezionato
-- TV in diretta con guida dei programmi ("in onda" e "a seguire") e multiscreen (2 canali su TV, 4 su PC)
-- Film e serie con "Continua a guardare", prossimo episodio automatico e consigli a fine film
-- Ricerca, La mia lista, generi e sezione Per te
-- Aggiungi la lista dal telefono: inquadra il QR sulla TV e inserisci Xtream Codes, link M3U o file M3U (cifrato end-to-end)
+Film, serie e TV in diretta con guida programmi, multiscreen, ricerca, La mia lista, "Continua a guardare". Puoi aggiungere la lista dal telefono inquadrando il QR sulla TV (Xtream Codes, link M3U o file M3U, cifrato end-to-end).
