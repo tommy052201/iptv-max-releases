@@ -12,7 +12,7 @@ Ogni [release](../../releases/latest) contiene i file aggiornati; i link diretti
 |---|---|
 | Fire TV / Android TV | [`iptvmax.apk`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax.apk) |
 | Fire TV con **Vega OS** (es. Fire TV Stick 4K Select) | [`iptvmax-vega-aarch64.vpkg`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/iptvmax-vega-aarch64.vpkg) |
-| Windows (serve [VLC 64-bit](https://www.videolan.org)) | `IPTVMax.msi` |
+| Windows (serve [VLC 64-bit](https://www.videolan.org)) | [`IPTVMax.msi`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/IPTVMax.msi) |
 
 Non sai quale hai? Se la Fire TV ti fa installare app da Downloader usa l'APK; se non permette APK (Fire TV Stick 4K Select e simili) usa il `.vpkg`.
 
@@ -36,7 +36,7 @@ Per aggiornare ripeti il passo 3 con il `.vpkg` nuovo: account, lista e preferit
 
 ## Windows
 
-Esegui `IPTVMax.msi` (serve VLC 64-bit). L'app si aggiorna da sola quando la chiudi.
+Installa [VLC 64-bit](https://www.videolan.org), poi scarica ed esegui [`IPTVMax.msi`](https://github.com/tommy052201/iptv-max-releases/releases/latest/download/IPTVMax.msi). L'app si aggiorna da sola quando la chiudi.
 
 ## Cosa fa
 
